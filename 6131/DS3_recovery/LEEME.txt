@@ -1,5 +1,5 @@
 Windows 64 bits, Python 3.12 con lanzador py e Internet para instalar dependencias.
-Extraer la carpeta completa en una ruta corta, por ejemplo C:\DS3_6131. Reservar espacio para historias (se sugieren 20 GB libres). Doble clic en CORRER_3.bat.
+Extraer la carpeta completa en una ruta corta, por ejemplo C:\DS3_6131. Reservar espacio para historias (se sugieren 20 GB libres). Prepare el entorno Python desde esta carpeta según el README del repositorio y ejecute `python -B tres.py`.
 Tres procesos simultaneos. Reiniciar con el mismo BAT reutiliza puntos acabados. No abrir los CSV mientras se ejecuta. No copiar sobre la corrida original.
 Solo 6131 DS3 4.5%, RSN 1787 XY90, 2114 XY0 y XY90. Desde 1.80, 0.50625 y 0.65625 g respectivamente se exploran incrementos de hasta 0.05 g y se refina por biseccion hasta ancho relativo <=1%. Tope 5 g. Paso base 0.0025 s. Si no hay intervalo, se repite la rama a 0.00125 s sin mezclar pasos. No se interpola a traves de un fallo del mismo intento. Se exige historia completa y giro IPN menor a 0.08 rad.
 Salida/Tres.csv indica el resultado y divisor de paso. Salida/Cruces_consolidados.csv conserva los otros 129. Compartir Enviar_6131.zip. Los nuevos cruces requieren revision por cambio de paso. Un fallo no implica colapso.

@@ -1,12 +1,12 @@
 6161 H1 | Windows x64 | Python 3.12 x64 y lanzador py
 Extraiga la carpeta IDA6161_H1 una sola vez dentro de 04_Ejecucion_IDA.
 No reutilice resultados de otros modelos. Inicie un solo lote por equipo de 16 CPU.
-Abra INICIAR_6161.bat con Internet para instalar las dependencias la primera vez.
+Prepare el entorno Python según el README del repositorio y ejecute `python -B iniciar.py` desde esta carpeta.
 El programa controla masas, reacciones y modos y comprueba el RSN 126 a 0,10 g
 en XY0 y XY90 antes de iniciar el lote. Si falla, conserve la carpeta y el aviso.
-VER_AVANCE.bat muestra el avance y el espacio libre. GRAFICAR_IDA.bat genera las figuras.
+`python -B avance.py` muestra el avance y el espacio libre. `python -B graficar_ida.py` genera las figuras.
 Para reanudar tras una interrupción, espere a que terminen los procesos anteriores
-y abra de nuevo INICIAR_6161.bat en la misma carpeta, sin cambiar las entradas.
+y ejecute nuevamente `python -B iniciar.py` en la misma carpeta, sin cambiar las entradas.
 Los datos de piloto y resultados se mantienen separados.
 
 Modelo de 6 pisos de 3 m, luces de 6 m. Masas de node_mass.xlsx, hoja 6161.

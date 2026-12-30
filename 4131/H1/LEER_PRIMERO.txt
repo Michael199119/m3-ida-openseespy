@@ -1,11 +1,11 @@
 H1 | 16 procesos maximo. Mantenga separadas las corridas BASE.
 4131 | Windows con Python 3.12 de 64 bits y el lanzador py.
 Extraiga la carpeta completa en un directorio nuevo. No mezcle versiones.
-Abra INICIAR_4131.bat una vez. La primera instalacion requiere Internet.
+Prepare el entorno Python según el README del repositorio y ejecute `python -B iniciar.py` desde esta carpeta.
 El piloto compara RSN 126 a 0,10 g en dos orientaciones. Si pasa, inicia el lote.
-Abra VER_AVANCE.bat para consultar el lote cada 30 segundos. El piloto no cuenta.
+Ejecute `python -B avance.py` para consultar el lote cada 30 segundos. El piloto no cuenta.
 Para reanudar tras una interrupcion, compruebe que no hay procesos del lote
-activos y vuelva a abrir INICIAR_4131.bat en esta misma carpeta.
+activos y ejecute nuevamente `python -B iniciar.py` en esta misma carpeta.
 Se reutilizan puntos compatibles de resultados. No borre huella.txt.
 Las historias completas se conservan selectivamente. Un fallo numerico
 o un limite local no demuestran por si solos colapso global.
@@ -60,4 +60,4 @@ El trabajo lateral por excursion no implica un ciclo cerrado de energia.
 Los coeficientes IMK de IPE300 y ciclicos Steel02 de HEB240 son transferidos.
 
 El giro limite de 0.08 rad mantiene el corte abrupto. No implica colapso global.
-GRAFICAR_IDA.bat genera una instantanea en Graficas_IDA con PNG, PDF y CSV. El piloto se excluye.
+`python -B graficar_ida.py` genera una instantanea en Graficas_IDA con PNG, PDF y CSV. El piloto se excluye.

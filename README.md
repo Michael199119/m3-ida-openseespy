@@ -29,3 +29,21 @@ Use the requirements and launch instructions in each model folder. Record-based 
 The consolidated results for archetype 4131 use `IDA4131_Revisado`. Its numeric inputs are in [4131/Revisado_inputs](4131/Revisado_inputs/). The H1 executable snapshot represents a different variant. Exact reruns of the revised 4131 model require its original executable scripts and run configuration.
 
 The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py).
+
+
+## Running the Python scripts
+
+Open a terminal in the folder of the model you want to run. Create a local Python 3.12 environment and install the dependencies from that folder. On Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Use `.\.venv\Scripts\python.exe -B` followed by the script and any arguments in the table below. On macOS or Linux, use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for the Windows interpreter path.
+
+| Folder | Script and arguments |
+| --- | --- |
+| `2161/`, `4131/H1/`, `4161/`, `6131/`, `6161/` | `iniciar.py` to run IDA, `avance.py` to check progress, or `graficar_ida.py` to plot results. |
+| `2131/` | `refinar.py` to refine IDA points, `recuperar.py --leer` to inspect saved histories, or `recuperar.py` to recover missing histories. |
+| `6131/DS3_recovery/` | `tres.py` to run the three DS3 recovery cases. |
