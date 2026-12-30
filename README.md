@@ -25,7 +25,10 @@ Each archetype has one top-level folder with the same 16 filenames. Shared helpe
 | [6131](6131/) | OpenSeesPy scripts, model inputs, and [run instructions](6131/RUN_INSTRUCTIONS.txt). |
 | [6161](6161/) | OpenSeesPy scripts, model inputs, and [run instructions](6161/RUN_INSTRUCTIONS.txt). |
 
-Use the requirements and launch instructions in each model folder. Record-based runs require the original ground motions from their provider. Place the authorized `Registros.zip` where the runner expects it. For archetype 2131, the archived refinement workflow also requires the original `base.zip`. The default input, `2131/parametros.csv`, corresponds to the reported crossings. The published CSVs can be inspected separately from these simulation inputs.
+### Simulation inputs
+
+- All archetypes: place the authorized `Registros.zip` in the model folder.
+- Archetype 2131: also place the original `base.zip` in the model folder.
 
 The six model folders share the same layout and retain their archived parameter sets. The consolidated results for 4131 use `IDA4131_Revisado`. Its inputs and the reduced-step 6131 DS3 recovery files are preserved in the [previous deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103). The available 4131 scripts describe a separate configuration. An exact rerun of the reported revised 4131 model requires its original executable scripts and run configuration.
 
