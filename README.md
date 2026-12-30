@@ -27,7 +27,7 @@ Each archetype has one top-level folder with the same 16 filenames. Shared helpe
 
 ### Simulation inputs and reproducibility
 
-Follow the same setup procedure for all six archetypes. Obtain the original ground-motion records from their providers and consult the [archived reproduction notes](https://github.com/Michael199119/m3-ida-openseespy/blob/f9b946b25d7974c86efe12e84559363daa40ce91/README.md#simulation-inputs) for model-specific inputs and run configurations. The consolidated IDA results are available in [data/](data/).
+Follow the same setup procedure for all six archetypes. Obtain the original ground-motion records from their providers and consult the [archived reproduction notes](https://github.com/MichaelRodriguezRomero/m3-ida-openseespy/blob/f9b946b25d7974c86efe12e84559363daa40ce91/README.md#simulation-inputs) for model-specific inputs and run configurations. The consolidated IDA results are available in [data/](data/).
 
 ## Running the Python scripts
 
