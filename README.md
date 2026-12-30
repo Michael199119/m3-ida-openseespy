@@ -17,7 +17,7 @@ Each archetype has one top-level folder.
 
 | Archetype | Model files |
 | --- | --- |
-| [2131](2131/) | Refinement scripts under `refinados/` and the recovery package under `Recuperar91/`. |
+| [2131](2131/) | OpenSeesPy model inputs and the `refinar.py` and `recuperar.py` entry points. See [launch notes](2131/LEER_PRIMERO.txt). |
 | [2161](2161/) | OpenSeesPy scripts and model inputs. |
 | [4131](4131/) | Inputs for the reported model under `Revisado_inputs/` and the H1 variant under `H1/`. |
 | [4161](4161/) | OpenSeesPy scripts and model inputs. |
