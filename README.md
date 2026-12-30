@@ -13,8 +13,19 @@ This repository contains the available OpenSeesPy scripts, model inputs, and con
 
 ## Model inputs and scripts
 
-The model folders contain archived OpenSeesPy source files, numeric inputs, and available launch scripts. Use the requirements file in each model folder. For record-based runs, obtain the original ground motions from their provider and place the authorized `Registros.zip` where the runner expects it. The original acceleration time series are excluded from this repository.
+Each archetype has one top-level folder.
 
-The consolidated results for archetype 4131 use `IDA4131_Revisado`. Its archived numeric inputs are in `4131_Revisado_inputs/`. The executable snapshot in `4131_H1/` is a different variant. Exact reruns of the revised 4131 model require the original executable scripts and run configuration.
+| Archetype | Model files |
+| --- | --- |
+| [2131](2131/) | Refinement scripts under `refinados/` and the recovery package under `Recuperar91/`. |
+| [2161](2161/) | OpenSeesPy scripts and model inputs. |
+| [4131](4131/) | Inputs for the reported model under `Revisado_inputs/` and the H1 variant under `H1/`. |
+| [4161](4161/) | OpenSeesPy scripts and model inputs. |
+| [6131](6131/) | Nominal-step model files and the reduced-time-step recovery files under `DS3_recovery/`. |
+| [6161](6161/) | OpenSeesPy scripts and model inputs. |
 
-The `2131_refined/` and `2131_recovery/` folders include archived refinement and recovery scripts. The 6131 reduced-time-step recovery scripts are stored separately from the nominal-step scripts. The HEB section-interaction calculation is in `postprocessing/heb.py`.
+Use the requirements and launch instructions in each model folder. Record-based runs require the original ground motions from their provider. Place the authorized `Registros.zip` where the runner expects it. The 2131 refinement and recovery scripts also require the original `base.zip` beside the corresponding script. The published CSVs can be inspected separately from these simulation inputs.
+
+The consolidated results for archetype 4131 use `IDA4131_Revisado`. Its numeric inputs are in [4131/Revisado_inputs](4131/Revisado_inputs/). The H1 executable snapshot represents a different variant. Exact reruns of the revised 4131 model require its original executable scripts and run configuration.
+
+The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py).
