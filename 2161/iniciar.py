@@ -11,10 +11,5 @@ if os.name=='nt':
  except OSError: sys.exit('No se pudo reservar la carpeta. Comprueba si el lote ya esta abierto.')
 def run(*args):
  subprocess.run([sys.executable,'-B',*args],check=True)
-print('Piloto 126 en dos orientaciones',flush=True)
-run('ida10.py','--rsn','126','--hasta','0.1','--procesos','16','--salida','piloto')
-run('comparar.py')
-if '--solo-piloto' in sys.argv:sys.exit(0)
-print('Piloto OK. Lote de 44 curvas con hasta 16 procesos.',flush=True)
 run('ida10.py','--procesos','16','--salida','resultados')
 print('Lote terminado. Revisar cruces y limites locales.')

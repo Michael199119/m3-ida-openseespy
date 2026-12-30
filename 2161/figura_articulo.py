@@ -89,5 +89,5 @@ for c in ['XY0','XY90']:
    w=csv.writer(f);w.writerow(h.split());w.writerows(r)
 (dest/'control.txt').write_text('\n'.join(log)+'\nPrimer cruce lineal desde el origen en orden de Sa. Percentiles solo donde los 22 pares alcanzan la deriva. Sin extrapolar. Revisar antes de publicar los puntos censurados o con limite local. Las graficas son instantaneas del avance.',encoding='utf-8')
 print(*log,sep='\n');print(dest)
-if not total:print('No hay datos. Revise las carpetas o espere a que termine el piloto.')
+if not total:print('No hay datos. Revise las carpetas o espere al primer punto del lote.')
 if os.name=='nt':os.startfile(str(dest))

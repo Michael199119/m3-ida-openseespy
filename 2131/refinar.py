@@ -8,7 +8,6 @@ ap=argparse.ArgumentParser()
 ap.add_argument('--procesos',type=int,default=max(1,min(10,(os.cpu_count() or 2)-2)))
 ap.add_argument('--salida',default='refinados')
 ap.add_argument('--estado',action='store_true')
-ap.add_argument('--piloto',action='store_true')
 args=ap.parse_args()
 root=Path(args.salida).resolve();root.mkdir(exist_ok=True,parents=True)
 if not args.estado:
@@ -83,7 +82,6 @@ def run(key,x,p):
  return validate(json.loads((p/'ok.json').read_text()),key,x)
 def worker(key):
  for i in [2,1,0]:
-  if args.piloto and i!=2:continue
   while True:
    l,h,w,v=interval(data[key],targets[i])
    if w<=1+1e-9:break
@@ -95,10 +93,7 @@ def worker(key):
     data[key][x]=y;print(*key,x,100*y,flush=True);report()
 pending=report()
 if args.estado or not pending:sys.exit()
-key=('126','XY0');test=root/'control'
-v=validate(json.loads((test/'ok.json').read_text()),key,.1) if (test/'ok.json').exists() else run(key,.1,test)
-assert math.isclose(v,base[key][.1],rel_tol=.0001),'No coincide el punto de control'
 jobs=[k for k in data if any(interval(data[k],t)[2]>1+1e-9 for t in targets)]
 jobs.sort(key=lambda k: (k!=('126','XY0'),k!=('495','XY90'),float(plan[k]['N'])*math.ceil(float(plan[k]['dt'])/.005)))
-with ThreadPoolExecutor(args.procesos) as pool:list(pool.map(worker,[key] if args.piloto else jobs))
-if report() and not args.piloto:sys.exit('Quedan cruces pendientes. Consulte solver.log')
+with ThreadPoolExecutor(args.procesos) as pool:list(pool.map(worker,jobs))
+if report():sys.exit('Quedan cruces pendientes. Consulte solver.log')

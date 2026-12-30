@@ -18,16 +18,16 @@ Each archetype has one top-level folder.
 
 | Archetype | Model files |
 | --- | --- |
-| [2131](2131/) | OpenSeesPy model inputs and the `refinar.py` and `recuperar.py` entry points. See [launch notes](2131/RUN_INSTRUCTIONS.txt). |
+| [2131](2131/) | OpenSeesPy model inputs and the `refinar.py` entry point. See [launch notes](2131/RUN_INSTRUCTIONS.txt). |
 | [2161](2161/) | OpenSeesPy scripts and model inputs. |
-| [4131](4131/) | Inputs for the reported model under `Revisado_inputs/` and the H1 variant under `H1/`. |
+| [4131](4131/) | H1 scripts and model inputs. |
 | [4161](4161/) | OpenSeesPy scripts and model inputs. |
-| [6131](6131/) | Nominal-step model files and the reduced-time-step recovery files under `DS3_recovery/`, and the DS2 history inputs under `DS2_history_support/`. The shared history recovery script in `2131/` uses this last folder for 6131. |
+| [6131](6131/) | Nominal-step H1 model files. |
 | [6161](6161/) | OpenSeesPy scripts and model inputs. |
 
-Use the requirements and launch instructions in each model folder. Record-based runs require the original ground motions from their provider. Place the authorized `Registros.zip` where the runner expects it. The 2131 refinement and recovery scripts also require the original `base.zip` beside the corresponding script. The published CSVs can be inspected separately from these simulation inputs.
+Use the requirements and launch instructions in each model folder. Record-based runs require the original ground motions from their provider. Place the authorized `Registros.zip` where the runner expects it. The 2131 refinement script also requires the original `base.zip`. The published CSVs can be inspected separately from these simulation inputs.
 
-The consolidated results for archetype 4131 use `IDA4131_Revisado`. Its numeric inputs are in [4131/Revisado_inputs](4131/Revisado_inputs/). The H1 executable snapshot represents a different variant. Exact reruns of the revised 4131 model require its original executable scripts and run configuration.
+The six model folders share the same layout and retain their archived parameter sets. The consolidated results for 4131 use `IDA4131_Revisado`. Its inputs and the reduced-step 6131 DS3 recovery files are preserved in the [previous deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103). The executable 4131 model in the current tree is H1. An exact rerun of the revised 4131 model requires the original executable scripts and run configuration.
 
 The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py).
 
@@ -45,6 +45,5 @@ Use `.\.venv\Scripts\python.exe -B` followed by the script and any arguments in 
 
 | Folder | Script and arguments |
 | --- | --- |
-| `2161/`, `4131/H1/`, `4161/`, `6131/`, `6161/` | `iniciar.py` to run IDA, `avance.py` to check progress, or `graficar_ida.py` to plot results. |
-| `2131/` | `refinar.py` to refine IDA points, `recuperar.py --leer` to inspect saved histories, or `recuperar.py` to recover missing histories. |
-| `6131/DS3_recovery/` | `tres.py` to run the three DS3 recovery cases. |
+| `2161/`, `4131/`, `4161/`, `6131/`, `6161/` | `iniciar.py` to run IDA, `avance.py` to check progress, or `graficar_ida.py` to plot results. |
+| `2131/` | `refinar.py` to refine IDA points or `refinar.py --estado` to report crossing status. |

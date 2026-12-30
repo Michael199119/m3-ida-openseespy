@@ -1,10 +1,10 @@
 4131 H1 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
 
-Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The launcher starts the production batch.
 
-Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Retain huella.txt for compatibility checks.
 
-This directory documents the H1 model variant. The reported 4131 IDA results correspond to the revised model whose numeric inputs are in ../Revisado_inputs/.
+This directory documents the H1 model variant. The reported 4131 IDA results correspond to the revised model whose numeric inputs are archived at https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103/4131/Revisado_inputs.
 
 Model and analysis settings
 - Four stories, each 3 m high, with a 9 m by 9 m plan. The batch uses 22 paired records in XY0 (X,Y) and XY90 (Y,-X). On a 16-thread computer, run one batch at a time.
@@ -17,7 +17,6 @@ Model and analysis settings
 - The intensity measure is RotD50 at Tx with 5% damping. The sweep runs from 0.1 to 5 g in 0.1 g steps, with bisection to a 1% bracket for 1.2%, 2.5%, and 4.5% drift. The 10% drift cutoff, the local beam rotation cutoff, the maximum intensity, and unresolved numerical failure are distinct stop conditions.
 
 Outputs and checks
-- The pilot is a numerical reproducibility check. Run python -B verificar4131.py after the pilot to audit drift.
 - Output is grouped by RSN and orientation under resultados/. Review seleccion.json and cruces.csv. Full histories are retained for the first sampled point above each threshold and the last valid point.
-- Comprobaciones/ contains the element-end inventory and component checks. The identical HEB320 checks are provided under ../../6131/Comprobaciones/, and the two pilot references are in referencia/. Run ensayos.py to regenerate the numerical section checks. The HEB test imposes P/Py = 0.40 and a transverse-displacement ratio of 0.5. Frame column axial force varies with the applied loads. Work over a lateral excursion is distinct from closed-cycle energy dissipation.
-- The 0.08 rad equivalent beam-rotation cutoff is abrupt and may truncate the descending branch. A local cutoff alone does not demonstrate global collapse. Plots in Graficas_IDA exclude the pilot.
+- Comprobaciones/ contains the element-end inventory and component checks. The identical HEB320 checks are provided under ../6131/Comprobaciones/. Run ensayos.py to regenerate the numerical section checks. The HEB test imposes P/Py = 0.40 and a transverse-displacement ratio of 0.5. Frame column axial force varies with the applied loads. Work over a lateral excursion is distinct from closed-cycle energy dissipation.
+- The 0.08 rad equivalent beam-rotation cutoff is abrupt and may truncate the descending branch. A local cutoff alone does not demonstrate global collapse.

@@ -30,7 +30,7 @@ for k,c in jobs:
  try:s=(d/'estado.txt').read_text(encoding='utf-8',errors='replace')
  except OSError:s=''
  status[k,c]='terminada' if s.startswith('barrido terminado') and pts else 'incompleta' if 'incompleto' in s else 'en curso' if pts else 'pendiente'
-if not any(curves.values()):raise SystemExit('Sin puntos de lote disponibles. Espere al primer punto posterior al piloto.')
+if not any(curves.values()):raise SystemExit('Sin puntos de lote disponibles. Espere al primer punto del lote.')
 out=base/'Graficas_IDA'/datetime.now().strftime('%Y%m%d_%H%M%S')
 out.mkdir(parents=True)
 def save(name,h,rows):

@@ -1,13 +1,13 @@
 6131 H1 | Windows x64 | Python 3.12 x64 | Up to 12 concurrent processes
 
-Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The launcher starts the production batch.
 
-Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Retain huella.txt for compatibility checks.
 
 Model and analysis settings
 - 6 stories, each 3 m high, with 3 m bay spans. Masses come from the 6131 sheet in node_mass.xlsx. Nodal gravity equals mass times 9.80665 m/s^2.
 - Nominal A36 steel uses Fy = 248.21128 MPa without Ry amplification. IPN220 beams use IMKBilin H1 parameters from Metodo6/seleccion.csv and integration length L/40. HEB320 columns use Steel02 fibers. The HingeRadau integration length is 0.5 times the column depth. See parametros.csv.
-- The H1 ultimate rotation of 0.08 rad is a modeling assumption. The low-intensity pilot checks implementation. The 22 record pairs are applied in XY0 and XY90 using 5% modal damping. RotD50(Tx, 5%) is calculated over 180 angles. The sweep covers 0.1 to 5 g with 1% refinements for DS1, DS2, and DS3. Standalone X and Y entries in plan.csv are auxiliary.
+- The H1 ultimate rotation of 0.08 rad is a modeling assumption. The 22 record pairs are applied in XY0 and XY90 using 5% modal damping. RotD50(Tx, 5%) is calculated over 180 angles. The sweep covers 0.1 to 5 g with 1% refinements for DS1, DS2, and DS3. Standalone X and Y entries in plan.csv are auxiliary.
 
 Outputs and limits
 - Intensity summaries are saved for each point. Detailed histories are retained for the first computed point reaching each drift threshold and the last successful point on each curve.
