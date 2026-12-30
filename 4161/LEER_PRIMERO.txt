@@ -1,26 +1,14 @@
-4161 H1 | Windows x64 | Python 3.12 x64 y lanzador py
-Extraiga la carpeta IDA4161_H1 una sola vez dentro de 04_Ejecucion_IDA.
-No reutilice resultados de otros modelos. Inicie un solo lote por equipo de 16 CPU.
-Prepare el entorno Python según el README del repositorio y ejecute `python -B iniciar.py` desde esta carpeta.
-El programa controla masas, reacciones y modos y comprueba el RSN 126 a 0,10 g
-en XY0 y XY90 antes de iniciar el lote. Si falla, conserve la carpeta y el aviso.
-`python -B avance.py` muestra el avance y el espacio libre. `python -B graficar_ida.py` genera las figuras.
-Para reanudar tras una interrupción, espere a que terminen los procesos anteriores
-y ejecute nuevamente `python -B iniciar.py` en la misma carpeta, sin cambiar las entradas.
-Los datos de piloto y resultados se mantienen separados.
+4161 H1 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
 
-Modelo de 4 pisos de 3 m, luces de 6 m. Masas de node_mass.xlsx, hoja 4161.
-Gravedad nodal igual a masa por 9,80665. A36 nominal, 248,21128 MPa, sin Ry.
-Vigas IPN360, IMKBilin H1 de Metodo6/seleccion.csv, longitud de integración L/40.
-Columnas HEB500 de fibras con Steel02, longitud 0,5d. Ver parametros.csv.
-La rotación última de 0,08 rad es una hipótesis de H1. El piloto a baja intensidad
-comprueba la implementación y no valida experimentalmente la degradación o fractura.
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
 
-22 pares, XY0 y XY90, hasta 16 procesos. Intensidad RotD50(Tx,5%) calculada
-con 180 ángulos, de 0,1 a 5 g más refinamiento de DS1, DS2 y DS3 al 1%.
-Las filas X e Y de plan.csv son auxiliares. Amortiguamiento modal del 5%.
-Se guardan resúmenes por intensidad. Las historias detalladas se conservan para
-el primer punto calculado que alcanza cada DS y el último punto exitoso por curva.
-Revisar estado.txt, cruces.csv y control_limites.csv. Distinguir el límite local
-de una viga, la deriva del 10%, el tope de 5 g y las fallas de convergencia.
-Ninguno demuestra por sí solo colapso global. Hacer respaldo antes de borrar.
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
+
+Model and analysis settings
+- 4 stories, each 3 m high, with 6 m bay spans. Masses come from the 4161 sheet in node_mass.xlsx. Nodal gravity equals mass times 9.80665 m/s^2.
+- Nominal A36 steel uses Fy = 248.21128 MPa without Ry amplification. IPN360 beams use IMKBilin H1 parameters from Metodo6/seleccion.csv and integration length L/40. HEB500 columns use Steel02 fibers. The HingeRadau integration length is 0.5 times the column depth. See parametros.csv.
+- The H1 ultimate rotation of 0.08 rad is a modeling assumption. The low-intensity pilot checks implementation. The 22 record pairs are applied in XY0 and XY90 using 5% modal damping. RotD50(Tx, 5%) is calculated over 180 angles. The sweep covers 0.1 to 5 g with 1% refinements for DS1, DS2, and DS3. Standalone X and Y entries in plan.csv are auxiliary.
+
+Outputs and limits
+- Intensity summaries are saved for each point. Detailed histories are retained for the first computed point reaching each drift threshold and the last successful point on each curve.
+- Review estado.txt, cruces.csv, and control_limites.csv. Distinguish the beam local limit, 10% drift cutoff, 5 g ceiling, and convergence failures. Back up results before removing any run outputs.

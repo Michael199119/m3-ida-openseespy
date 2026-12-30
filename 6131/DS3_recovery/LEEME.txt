@@ -1,5 +1,7 @@
-Windows 64 bits, Python 3.12 con lanzador py e Internet para instalar dependencias.
-Extraer la carpeta completa en una ruta corta, por ejemplo C:\DS3_6131. Reservar espacio para historias (se sugieren 20 GB libres). Prepare el entorno Python desde esta carpeta según el README del repositorio y ejecute `python -B tres.py`.
-Tres procesos simultaneos. Reiniciar con el mismo BAT reutiliza puntos acabados. No abrir los CSV mientras se ejecuta. No copiar sobre la corrida original.
-Solo 6131 DS3 4.5%, RSN 1787 XY90, 2114 XY0 y XY90. Desde 1.80, 0.50625 y 0.65625 g respectivamente se exploran incrementos de hasta 0.05 g y se refina por biseccion hasta ancho relativo <=1%. Tope 5 g. Paso base 0.0025 s. Si no hay intervalo, se repite la rama a 0.00125 s sin mezclar pasos. No se interpola a traves de un fallo del mismo intento. Se exige historia completa y giro IPN menor a 0.08 rad.
-Salida/Tres.csv indica el resultado y divisor de paso. Salida/Cruces_consolidados.csv conserva los otros 129. Compartir Enviar_6131.zip. Los nuevos cruces requieren revision por cambio de paso. Un fallo no implica colapso.
+6131 | Three DS3 recovery cases
+
+Use 64-bit Python 3.12 and set up the environment as described in the repository README. Place this directory in a short path, for example C:\DS3_6131, and reserve about 20 GB for histories. Run python -B tres.py from this directory. The routine uses three concurrent workers. Restarting the same command reuses completed points. Leave the CSV files closed during execution and keep the production results separate.
+
+The target is 4.5% drift. The cases are RSN 1787 in XY90 and RSN 2114 in XY0 and XY90, starting at 1.80, 0.50625, and 0.65625 g, respectively. The routine expands by up to 0.05 g per step and refines the bracket by bisection to a relative width of 1% or less, with a 5 g ceiling. The base time step is 0.0025 s. If the branch does not bracket a crossing, recovery is repeated at 0.00125 s. Points from distinct time steps are kept separate. A crossing requires a complete valid history, IPN rotation below 0.08 rad, and a bracket that does not span a failed run.
+
+Salida/Tres.csv records the result and step divisor. Salida/Cruces_consolidados.csv retains the other 129 crossings. Enviar_6131.zip packages the outputs. The new crossings require review because of the time-step change. A failed numerical run alone is insufficient evidence of collapse.

@@ -1,63 +1,23 @@
-H1 | 16 procesos maximo. Mantenga separadas las corridas BASE.
-4131 | Windows con Python 3.12 de 64 bits y el lanzador py.
-Extraiga la carpeta completa en un directorio nuevo. No mezcle versiones.
-Prepare el entorno Python según el README del repositorio y ejecute `python -B iniciar.py` desde esta carpeta.
-El piloto compara RSN 126 a 0,10 g en dos orientaciones. Si pasa, inicia el lote.
-Ejecute `python -B avance.py` para consultar el lote cada 30 segundos. El piloto no cuenta.
-Para reanudar tras una interrupcion, compruebe que no hay procesos del lote
-activos y ejecute nuevamente `python -B iniciar.py` en esta misma carpeta.
-Se reutilizan puntos compatibles de resultados. No borre huella.txt.
-Las historias completas se conservan selectivamente. Un fallo numerico
-o un limite local no demuestran por si solos colapso global.
+4131 H1 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
 
-Modelo 3 | 4131 | Cuatro pisos de 3 m, planta de 9 m por 9 m.
-Lote de 22 pares en XY0 (X,Y) y XY90 (Y,-X), hasta 16 procesos.
-No ejecutar al mismo tiempo que otro lote de 16 en un equipo de 16 hilos.
-El monitor enumera simulaciones detectadas en esta carpeta, no nucleos fisicos.
-El piloto es una prueba de reproducibilidad numerica, no una validacion experimental.
-Consulte modal3.json, parametros.csv, geometria.csv, nodal.json y plan.csv.
-Las componentes X e Y aisladas del plan no se ejecutan en el lote predeterminado.
-No ejecute preparar.py durante el lote. Es solo para reproducir el plan.
-Al terminar el piloto puede auditar las derivas desde esta carpeta con
-.venv\Scripts\python.exe verificar4131.py
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
 
-Procedencia y supuestos
-Dimensiones y referencia modal en 4131.json y 4131_modal.json. Masas tomadas
-de node_mass.xlsx, hoja 4131. Carga vertical D = m g, sin sumar L ni duplicar acero.
-Propiedades geometricas de Asignacion2131/geometria.csv. Material A36 nominal,
-Fy 248.21128 MPa, E 199947.98 MPa, sin incremento Ry.
-Viga H1 de Metodo6/seleccion.csv. Columnas de la version anterior.
-IPN200, IMKBilin, Lp 0.075 m. HEB320, fibras Steel02, Lp 0.160 m.
-Limite de giro equivalente de viga 0.08 rad. Puede cortar la rama descendente.
-La deriva es el maximo temporal y espacial de la resultante XY por piso.
-Amortiguamiento modal 5 % en 12 modos. Newmark 0.5, 0.25. Subdivision local
-hasta dt de analisis / 32. Intensidad RotD50 al Tx del modelo, 5 %.
-Barrido 0.1 a 5 g por 0.1 g con biseccion al 1 % para DS1, DS2 y DS3
-(1.2 %, 2.5 %, 4.5 %). Se detiene cada curva al alcanzar 10 % de deriva,
-limite local de viga, intensidad maxima o fallo no recuperado.
-Resultados por RSN y orientacion en resultados. Se guardan maximos en
-cada punto y series completas en los primeros puntos sobre cada umbral
-y en el ultimo punto valido. Revise seleccion.json y cruces.csv.
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
 
-REVISION 4131
-Extraer en una carpeta nueva. Se ejecutan controles antes del lote completo.
-El control de masas contrasta los 64 valores con la hoja 4131 exportada
-en masas_fuente.csv. Las inercias J son de masa, en t m2. No se suman X e Y.
-La equivalencia D = m g es una hipotesis. Las acciones gravitatorias son
-nodales. No reproducen los momentos de una carga repartida sobre las vigas.
-No se verifico el desglose independiente del peso de losa y acabados.
+This directory documents the H1 model variant. The reported 4131 IDA results correspond to the revised model whose numeric inputs are in ../Revisado_inputs/.
 
-En Comprobaciones se incluyen el inventario de extremos, los ensayos de
-componentes y el control del corte. Para repetirlos use ensayos.py desde
-el entorno instalado. Cada elemento integra seis secciones (1 y 6 son
-los extremos). Se usan 12 modos dinamicos. La viga emplea los puntos y
-pesos Radau mediante UserDefined con correccion de flexibilidad. La columna
-emplea HingeRadau y seccion de fibras P-My-Mz. En el ensayo HEB se impone
-P/Py = 0.40 y una relacion de desplazamientos transversales de 0.5.
-La fuerza axial del portico depende de las cargas, no se fija en 0.40.
-El trabajo lateral por excursion no implica un ciclo cerrado de energia.
+Model and analysis settings
+- Four stories, each 3 m high, with a 9 m by 9 m plan. The batch uses 22 paired records in XY0 (X,Y) and XY90 (Y,-X). On a 16-thread computer, run one batch at a time.
+- See modal3.json, parametros.csv, geometria.csv, nodal.json, and plan.csv. Standalone X and Y entries are auxiliary. Use preparar.py only to regenerate the plan while the batch is stopped.
+- Source geometry and modal references are in 4131.json and 4131_modal.json. The control script checks all 64 nodal values against masas_fuente.csv, exported from the 4131 sheet of node_mass.xlsx. Reported inertias are mass moments in t m^2. The X and Y mass entries are checked separately.
+- Gravity is applied to nodes as D = m g. This assumption includes no added live load or duplicate steel weight. Nodal forces do not reproduce beam moments from a distributed gravity load. The slab and finish weight breakdown was not independently verified.
+- Nominal A36 steel uses Fy = 248.21128 MPa and E = 199947.98 MPa, without Ry amplification. IPN200 beams use IMKBilin with Lp = 0.075 m, using transferred IPE300 parameters. HEB320 columns use Steel02 fibers with Lp = 0.160 m and transferred HEB240 parameters.
+- The element uses six integration sections. Sections 1 and 6 are the ends. Beams use UserDefined Radau integration with a flexibility correction. Columns use HingeRadau and P-My-Mz fiber sections.
+- The demand is the maximum simultaneous XY resultant story drift over time and locations. The analysis uses 5% modal damping in 12 modes, Newmark coefficients 0.5 and 0.25, and local subdivisions down to one thirty-second of the analysis time step.
+- The intensity measure is RotD50 at Tx with 5% damping. The sweep runs from 0.1 to 5 g in 0.1 g steps, with bisection to a 1% bracket for 1.2%, 2.5%, and 4.5% drift. The 10% drift cutoff, the local beam rotation cutoff, the maximum intensity, and unresolved numerical failure are distinct stop conditions.
 
-Los coeficientes IMK de IPE300 y ciclicos Steel02 de HEB240 son transferidos.
-
-El giro limite de 0.08 rad mantiene el corte abrupto. No implica colapso global.
-`python -B graficar_ida.py` genera una instantanea en Graficas_IDA con PNG, PDF y CSV. El piloto se excluye.
+Outputs and checks
+- The pilot is a numerical reproducibility check. Run python -B verificar4131.py after the pilot to audit drift.
+- Output is grouped by RSN and orientation under resultados/. Review seleccion.json and cruces.csv. Full histories are retained for the first sampled point above each threshold and the last valid point.
+- Comprobaciones/ contains the element-end inventory and component checks. The identical HEB320 checks are provided under ../../6131/Comprobaciones/, and the two pilot references are in referencia/. Run ensayos.py to regenerate the numerical section checks. The HEB test imposes P/Py = 0.40 and a transverse-displacement ratio of 0.5. Frame column axial force varies with the applied loads. Work over a lateral excursion is distinct from closed-cycle energy dissipation.
+- The 0.08 rad equivalent beam-rotation cutoff is abrupt and may truncate the descending branch. A local cutoff alone does not demonstrate global collapse. Plots in Graficas_IDA exclude the pilot.
