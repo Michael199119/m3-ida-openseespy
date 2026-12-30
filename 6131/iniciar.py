@@ -14,12 +14,6 @@ if activos():sys.exit('Quedan simulaciones activas en esta carpeta. Espere antes
 def run(*args):
  subprocess.run([sys.executable,'-B',*args],check=True)
 run('control6131.py')
-print('Piloto 126 en dos orientaciones',flush=True)
-run('ida10.py','--rsn','126','--hasta','0.1','--procesos','12','--salida','piloto')
-run('comparar.py')
-run('verificar6131.py')
-if '--solo-piloto' in sys.argv:sys.exit(0)
-print('Piloto OK. Lote de 44 curvas con hasta 12 procesos.',flush=True)
 try:
  run('ida10.py','--procesos','12','--salida','resultados')
 finally:

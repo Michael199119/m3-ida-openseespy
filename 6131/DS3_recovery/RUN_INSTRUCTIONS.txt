@@ -1,7 +1,0 @@
-6131 | Three DS3 recovery cases
-
-Use 64-bit Python 3.12 and set up the environment as described in the repository README. Place this directory in a short path, for example C:\DS3_6131, and reserve about 20 GB for histories. Run python -B tres.py from this directory. The routine uses three concurrent workers. Restarting the same command reuses completed points. Leave the CSV files closed during execution and keep the production results separate.
-
-The target is 4.5% drift. The cases are RSN 1787 in XY90 and RSN 2114 in XY0 and XY90, starting at 1.80, 0.50625, and 0.65625 g, respectively. The routine expands by up to 0.05 g per step and refines the bracket by bisection to a relative width of 1% or less, with a 5 g ceiling. The base time step is 0.0025 s. If the branch does not bracket a crossing, recovery is repeated at 0.00125 s. Points from distinct time steps are kept separate. A crossing requires a complete valid history, IPN rotation below 0.08 rad, and a bracket that does not span a failed run.
-
-Salida/Tres.csv records the result and step divisor. Salida/Cruces_consolidados.csv retains the other 129 crossings. Enviar_6131.zip packages the outputs. The new crossings require review because of the time-step change. A failed numerical run alone is insufficient evidence of collapse.

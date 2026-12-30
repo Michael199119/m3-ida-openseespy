@@ -1,9 +1,5 @@
-2131 | Refinement and response-history recovery
+2131 | Original IDA model and threshold refinement
 
-Set up Python 3.12 as described in the repository README. If working with the original project, place this directory under 04_Ejecucion_IDA.
+Set up Python 3.12 as described in the repository README. Keep the authorized base.zip and Registros.zip in this folder. Run python -B refinar.py to refine the threshold crossings from the archived curves. Use python -B refinar.py --estado to report crossing status.
 
-To refine the IDA points, run python -B refinar.py from this directory with the authorized base.zip and Registros.zip. To recover response histories, keep those two archives next to recuperar.py and place the authorized 6131 Registros.zip inside ../6131/DS2_history_support/. Keep both archetype folders under the same repository directory. The recovery script generates con_historia.py when it runs.
-
-python -B recuperar.py --leer scans the archived files without running the model. Use python -B recuperar.py to scan the archive and rerun only the points lacking valid histories. The plan contains up to 91 points and uses three concurrent processes. Allow at least 25 GB of free space and run only one recovery command at a time.
-
-The recovery keeps the original outputs and regenerates Enviar_91.zip on completion. It stores response-history blocks in Detalle/ and reuses completed points. If a peak check fails, inspect the log and Control.csv before accepting the rerun. Recovery uses the archived upper-bracket intensity. For 2131, the script enables history recording. For 6131, it uses the original DS2 time step. The consolidated set of 792 first crossings remains as archived.
+The supplied parameters correspond to the archived 2131 production runs. The model uses the same folder layout as the other archetypes.
