@@ -1,4 +1,4 @@
-print('Modelo 2161 H1 | A36 nominal | salidas independientes',flush=True)
+print('Modelo 2161 | A36 nominal | salidas independientes',flush=True)
 import os,sys,subprocess
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
