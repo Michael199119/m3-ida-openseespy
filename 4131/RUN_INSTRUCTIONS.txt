@@ -1,22 +1,14 @@
-4131 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
+OpenSeesPy incremental dynamic analysis
 
-Keep the model files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The launcher starts the production batch.
+1. Open a terminal in this archetype folder.
+2. Create a Python 3.12 environment and install requirements.txt.
+   See the repository README for setup commands and input archives.
+3. Run the required command using the environment's Python executable.
 
-Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Retain huella.txt for compatibility checks.
+   python -B iniciar.py       Start the analysis workflow.
+   python -B avance.py        Check run or threshold-crossing status.
+   python -B graficar_ida.py  Generate plots from saved IDA results.
 
-This directory documents the alternative model configuration. The reported 4131 IDA results correspond to the revised model whose numeric inputs are archived at https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103/4131/Revisado_inputs.
-
-Model and analysis settings
-- Four stories, each 3 m high, with a 9 m by 9 m plan. The batch uses 22 paired records in XY0 (X,Y) and XY90 (Y,-X). On a 16-thread computer, run one batch at a time.
-- See modal3.json, parametros.csv, geometria.csv, nodal.json, and plan.csv. Standalone X and Y entries are auxiliary. Use preparar.py only to regenerate the plan while the batch is stopped.
-- Source geometry and modal references are in 4131.json and 4131_modal.json. The control script checks all 64 nodal values against masas_fuente.csv, exported from the 4131 sheet of node_mass.xlsx. Reported inertias are mass moments in t m^2. The X and Y mass entries are checked separately.
-- Gravity is applied to nodes as D = m g. This assumption includes no added live load or duplicate steel weight. Nodal forces do not reproduce beam moments from a distributed gravity load. The slab and finish weight breakdown was not independently verified.
-- Nominal A36 steel uses Fy = 248.21128 MPa and E = 199947.98 MPa, without Ry amplification. IPN200 beams use IMKBilin with Lp = 0.075 m, using transferred IPE300 parameters. HEB320 columns use Steel02 fibers with Lp = 0.160 m and transferred HEB240 parameters.
-- The element uses six integration sections. Sections 1 and 6 are the ends. Beams use UserDefined Radau integration with a flexibility correction. Columns use HingeRadau and P-My-Mz fiber sections.
-- The demand is the maximum simultaneous XY resultant story drift over time and locations. The analysis uses 5% modal damping in 12 modes, Newmark coefficients 0.5 and 0.25, and local subdivisions down to one thirty-second of the analysis time step.
-- The intensity measure is RotD50 at Tx with 5% damping. The sweep runs from 0.1 to 5 g in 0.1 g steps, with bisection to a 1% bracket for 1.2%, 2.5%, and 4.5% drift. The 10% drift cutoff, the local beam rotation cutoff, the maximum intensity, and unresolved numerical failure are distinct stop conditions.
-
-Outputs and checks
-- Output is grouped by RSN and orientation under resultados/. Review seleccion.json and cruces.csv. Full histories are retained for the first sampled point above each threshold and the last valid point.
-- Comprobaciones/ contains the element-end inventory and component checks. The identical HEB320 checks are provided under ../6131/Comprobaciones/. Run ensayos.py to regenerate the numerical section checks. The HEB test imposes P/Py = 0.40 and a transverse-displacement ratio of 0.5. Frame column axial force varies with the applied loads. Work over a lateral excursion is distinct from closed-cycle energy dissipation.
-- The 0.08 rad equivalent beam-rotation cutoff is abrupt and may truncate the descending branch. A local cutoff alone does not demonstrate global collapse.
+Keep the model inputs and run outputs together. To resume a run, wait
+for existing workers to finish and use the same inputs. The repository
+README explains how to access the consolidated results and source data.

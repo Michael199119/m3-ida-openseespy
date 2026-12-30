@@ -1,10 +1,14 @@
-2131 | Incremental dynamic analysis
+OpenSeesPy incremental dynamic analysis
 
-Set up Python 3.12 as described in the repository README. Run the commands from this folder.
+1. Open a terminal in this archetype folder.
+2. Create a Python 3.12 environment and install requirements.txt.
+   See the repository README for setup commands and input archives.
+3. Run the required command using the environment's Python executable.
 
-- python -B iniciar.py executes the threshold-refinement workflow using the original base.zip and authorized Registros.zip.
-- python -B avance.py reports the number of crossing brackets within the 1% width criterion.
-- python -B graficar_ida.py exports the XY0 and XY90 curves to PNG and PDF.
-- python -B iniciar.py --estado exports the archived curves and crossing status without starting simulations.
+   python -B iniciar.py       Start the analysis workflow.
+   python -B avance.py        Check run or threshold-crossing status.
+   python -B graficar_ida.py  Generate plots from saved IDA results.
 
-The reported results correspond to parametros.csv. The separate parametros_alternativos.csv contains the calibrated IPN160 beam option for a new analysis. These values cannot be combined with archived curves from the reported configuration. The default refinement command continues to use parametros.csv.
+Keep the model inputs and run outputs together. To resume a run, wait
+for existing workers to finish and use the same inputs. The repository
+README explains how to access the consolidated results and source data.
