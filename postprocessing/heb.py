@@ -1,4 +1,4 @@
-import numpy as np,pandas as pd
+import numpy as np
 def fibers(g):
  H,B,W,T,R=np.array([g[x] for x in ['d','b','tw','tf','r']])/1000
  a0=H/2-T;pts=[]

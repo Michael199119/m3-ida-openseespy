@@ -1,7 +1,21 @@
-Reference crossings and accepted recoveries: 792/792
-Crossings reproduced with both local bracket endpoints: 790
-Events verified in local files: 790
-NumPy available for response-history processing and bootstrapping: yes
-Data files detected in the source inventory: 182544
+Consolidated IDA results
+------------------------
+16,196 inventory entries (16,141 completa, 38 limite_local, 17 deriva10)
+6 archetypes x 2 orientations x 22 record pairs = 264 series
+264 crossings per threshold (DS1 1.2%, DS2 2.5%, DS3 4.5%)
+792 of 792 listed crossings reproduced by interpolation at the recorded
+lower and upper bounds using Puntos_IDA.csv.
+36 of 36 fragility fits agree with the full-precision and display columns.
+For 6131 at DS3 the XY0 and XY90 medians round to 1.245 g and 1.180 g.
 
-Review Cobertura.csv before interpreting coverage. The tables retain V9 reference values for entries whose local files were unavailable.
+Original file coverage
+----------------------
+The original inventory contained 182,544 source files. Its local-file check
+reported 790 crossings with both endpoints and 790 verified events.
+Cobertura.csv marks Evento=0 for archetype 6131, RSN 2114, DS2 in XY0 and
+XY90. Both brackets can be checked in the consolidated CSV. Historia=1
+is recorded for 701 rows. These indicators refer to the original archive.
+Interpolation checks do not establish availability of full response histories.
+
+Run python postprocessing/verify.py from the repository root to check the
+consolidated data without rerunning the dynamic analyses.
