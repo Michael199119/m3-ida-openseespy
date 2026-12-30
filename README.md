@@ -21,7 +21,7 @@ Each archetype has one top-level folder.
 | [2161](2161/) | OpenSeesPy scripts and model inputs. |
 | [4131](4131/) | Inputs for the reported model under `Revisado_inputs/` and the H1 variant under `H1/`. |
 | [4161](4161/) | OpenSeesPy scripts and model inputs. |
-| [6131](6131/) | Nominal-step model files and the reduced-time-step recovery files under `DS3_recovery/`. |
+| [6131](6131/) | Nominal-step model files and the reduced-time-step recovery files under `DS3_recovery/`, and the DS2 history inputs under `DS2_history_support/`. The shared history recovery script in `2131/` uses this last folder for 6131. |
 | [6161](6161/) | OpenSeesPy scripts and model inputs. |
 
 Use the requirements and launch instructions in each model folder. Record-based runs require the original ground motions from their provider. Place the authorized `Registros.zip` where the runner expects it. The 2131 refinement and recovery scripts also require the original `base.zip` beside the corresponding script. The published CSVs can be inspected separately from these simulation inputs.

@@ -56,7 +56,7 @@ def task(j):
   if shutil.disk_usage(out).free<5*10**9:raise ValueError('Menos de 5 GB libres')
   if p.exists():p.rename(p.with_name('prev_'+str(time.time_ns())))
   p.mkdir(parents=True)
-  m=key[0]=='2131';cwd=base if m else base/'M6131'
+  m=key[0]=='2131';cwd=base if m else base.parent/'6131'/'DS2_history_support'
   print('Punto',*key,flush=True)
   with (p/'solver.log').open('w') as log:
    subprocess.run([sys.executable,'-B','con_historia.py' if m else 'punto10.py',key[1],key[2],j['Sa_g'],str(p),'1'],cwd=cwd,check=True,stdout=log,stderr=subprocess.STDOUT)

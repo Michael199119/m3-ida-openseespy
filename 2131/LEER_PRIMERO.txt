@@ -2,7 +2,7 @@
 
 Set up Python 3.12 as described in the repository README. If working with the original project, place this directory under 04_Ejecucion_IDA.
 
-To refine the IDA points, run python -B refinar.py from this directory with the authorized base.zip and Registros.zip. To recover response histories, keep those two archives next to recuperar.py and place the authorized 6131 Registros.zip inside M6131/. The recovery script generates con_historia.py when it runs.
+To refine the IDA points, run python -B refinar.py from this directory with the authorized base.zip and Registros.zip. To recover response histories, keep those two archives next to recuperar.py and place the authorized 6131 Registros.zip inside ../6131/DS2_history_support/. Keep both archetype folders under the same repository directory. The recovery script generates con_historia.py when it runs.
 
 python -B recuperar.py --leer scans the archived files without running the model. Use python -B recuperar.py to scan the archive and rerun only the points lacking valid histories. The plan contains up to 91 points and uses three concurrent processes. Allow at least 25 GB of free space and run only one recovery command at a time.
 
