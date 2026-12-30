@@ -29,7 +29,7 @@ Use the requirements and launch instructions in each model folder. Record-based 
 
 The six model folders share the same layout and retain their archived parameter sets. The consolidated results for 4131 use `IDA4131_Revisado`. Its inputs and the reduced-step 6131 DS3 recovery files are preserved in the [previous deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103). The available 4131 scripts describe a separate configuration. An exact rerun of the reported revised 4131 model requires its original executable scripts and run configuration.
 
-The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py).
+The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py). The pre-run checks generate their verification tables when executed. Archived component checks and stand-alone figure scripts are available in the [earlier deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103).
 
 
 ## Running the Python scripts
@@ -47,4 +47,3 @@ Use `.\.venv\Scripts\python.exe -B` followed by the script and any arguments in 
 | --- | --- |
 | `python -B iniciar.py` | Start the archived analysis workflow. |
 | `python -B avance.py` | Check progress or crossing status. |
-| `python -B graficar_ida.py` | Plot IDA curves from saved output. |
