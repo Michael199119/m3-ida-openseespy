@@ -25,15 +25,9 @@ Each archetype has one top-level folder with the same 16 filenames. Shared helpe
 | [6131](6131/) | OpenSeesPy scripts, model inputs, and [run instructions](6131/RUN_INSTRUCTIONS.txt). |
 | [6161](6161/) | OpenSeesPy scripts, model inputs, and [run instructions](6161/RUN_INSTRUCTIONS.txt). |
 
-### Simulation inputs
+### Simulation inputs and reproducibility
 
-- All archetypes: place the authorized `Registros.zip` in the model folder.
-- Archetype 2131: also place the original `base.zip` in the model folder.
-
-The six model folders share the same layout and retain their archived parameter sets. The consolidated results for 4131 use `IDA4131_Revisado`. Its inputs and the reduced-step 6131 DS3 recovery files are preserved in the [previous deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103). The available 4131 scripts describe a separate configuration. An exact rerun of the reported revised 4131 model requires its original executable scripts and run configuration.
-
-The HEB section-interaction calculation is in [postprocessing/heb.py](postprocessing/heb.py). The pre-run checks generate their verification tables when executed. Archived component checks and stand-alone figure scripts are available in the [earlier deposit](https://github.com/Michael199119/m3-ida-openseespy/tree/5d9726b9b67b17e310443fe6e5f5458ef7604103).
-
+Follow the same setup procedure for all six archetypes. Obtain the original ground-motion records from their providers and consult the [archived reproduction notes](https://github.com/Michael199119/m3-ida-openseespy/blob/f9b946b25d7974c86efe12e84559363daa40ce91/README.md#simulation-inputs) for model-specific inputs and run configurations. The consolidated IDA results are available in [data/](data/).
 
 ## Running the Python scripts
 
