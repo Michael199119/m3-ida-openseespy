@@ -1,0 +1,44 @@
+{
+  "ciclos": [
+    {
+      "amplitud_rad": 0.005,
+      "Mz_max": 30.592040940000018,
+      "Mz_min": -30.592040940000004,
+      "trabajo_lateral_kJ": 2.6020852139652106e-18
+    },
+    {
+      "amplitud_rad": 0.015,
+      "Mz_max": 82.24268198788201,
+      "Mz_min": -82.09906785068014,
+      "trabajo_lateral_kJ": 0.38152789536767495
+    },
+    {
+      "amplitud_rad": 0.03,
+      "Mz_max": 96.6302706117448,
+      "Mz_min": -94.88911798402809,
+      "trabajo_lateral_kJ": 4.096453110266097
+    },
+    {
+      "amplitud_rad": 0.045,
+      "Mz_max": 98.13593637376039,
+      "Mz_min": -93.51993295280369,
+      "trabajo_lateral_kJ": 8.42445322333193
+    },
+    {
+      "amplitud_rad": 0.045,
+      "Mz_max": 90.30561627930653,
+      "Mz_min": -85.73823031396871,
+      "trabajo_lateral_kJ": 7.656282227196012
+    },
+    {
+      "amplitud_rad": 0.055,
+      "Mz_max": 82.55141040869646,
+      "Mz_min": -76.16019820437673,
+      "trabajo_lateral_kJ": 8.962262561249586
+    }
+  ],
+  "error_rad": 2.706168622523819e-16,
+  "error_equilibrio_numerico": 5.795314450551814e-09,
+  "error_conversion_rad": 4.259956970509293e-12,
+  "error_IMK_kNm": 2.7000623958883807e-13
+}

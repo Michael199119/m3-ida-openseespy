@@ -1,0 +1,63 @@
+H1 | 16 procesos maximo. Mantenga separadas las corridas BASE.
+4131 | Windows con Python 3.12 de 64 bits y el lanzador py.
+Extraiga la carpeta completa en un directorio nuevo. No mezcle versiones.
+Abra INICIAR_4131.bat una vez. La primera instalacion requiere Internet.
+El piloto compara RSN 126 a 0,10 g en dos orientaciones. Si pasa, inicia el lote.
+Abra VER_AVANCE.bat para consultar el lote cada 30 segundos. El piloto no cuenta.
+Para reanudar tras una interrupcion, compruebe que no hay procesos del lote
+activos y vuelva a abrir INICIAR_4131.bat en esta misma carpeta.
+Se reutilizan puntos compatibles de resultados. No borre huella.txt.
+Las historias completas se conservan selectivamente. Un fallo numerico
+o un limite local no demuestran por si solos colapso global.
+
+Modelo 3 | 4131 | Cuatro pisos de 3 m, planta de 9 m por 9 m.
+Lote de 22 pares en XY0 (X,Y) y XY90 (Y,-X), hasta 16 procesos.
+No ejecutar al mismo tiempo que otro lote de 16 en un equipo de 16 hilos.
+El monitor enumera simulaciones detectadas en esta carpeta, no nucleos fisicos.
+El piloto es una prueba de reproducibilidad numerica, no una validacion experimental.
+Consulte modal3.json, parametros.csv, geometria.csv, nodal.json y plan.csv.
+Las componentes X e Y aisladas del plan no se ejecutan en el lote predeterminado.
+No ejecute preparar.py durante el lote. Es solo para reproducir el plan.
+Al terminar el piloto puede auditar las derivas desde esta carpeta con
+.venv\Scripts\python.exe verificar4131.py
+
+Procedencia y supuestos
+Dimensiones y referencia modal en 4131.json y 4131_modal.json. Masas tomadas
+de node_mass.xlsx, hoja 4131. Carga vertical D = m g, sin sumar L ni duplicar acero.
+Propiedades geometricas de Asignacion2131/geometria.csv. Material A36 nominal,
+Fy 248.21128 MPa, E 199947.98 MPa, sin incremento Ry.
+Viga H1 de Metodo6/seleccion.csv. Columnas de la version anterior.
+IPN200, IMKBilin, Lp 0.075 m. HEB320, fibras Steel02, Lp 0.160 m.
+Limite de giro equivalente de viga 0.08 rad. Puede cortar la rama descendente.
+La deriva es el maximo temporal y espacial de la resultante XY por piso.
+Amortiguamiento modal 5 % en 12 modos. Newmark 0.5, 0.25. Subdivision local
+hasta dt de analisis / 32. Intensidad RotD50 al Tx del modelo, 5 %.
+Barrido 0.1 a 5 g por 0.1 g con biseccion al 1 % para DS1, DS2 y DS3
+(1.2 %, 2.5 %, 4.5 %). Se detiene cada curva al alcanzar 10 % de deriva,
+limite local de viga, intensidad maxima o fallo no recuperado.
+Resultados por RSN y orientacion en resultados. Se guardan maximos en
+cada punto y series completas en los primeros puntos sobre cada umbral
+y en el ultimo punto valido. Revise seleccion.json y cruces.csv.
+
+REVISION 4131
+Extraer en una carpeta nueva. Se ejecutan controles antes del lote completo.
+El control de masas contrasta los 64 valores con la hoja 4131 exportada
+en masas_fuente.csv. Las inercias J son de masa, en t m2. No se suman X e Y.
+La equivalencia D = m g es una hipotesis. Las acciones gravitatorias son
+nodales. No reproducen los momentos de una carga repartida sobre las vigas.
+No se verifico el desglose independiente del peso de losa y acabados.
+
+En Comprobaciones se incluyen el inventario de extremos, los ensayos de
+componentes y el control del corte. Para repetirlos use ensayos.py desde
+el entorno instalado. Cada elemento integra seis secciones (1 y 6 son
+los extremos). Se usan 12 modos dinamicos. La viga emplea los puntos y
+pesos Radau mediante UserDefined con correccion de flexibilidad. La columna
+emplea HingeRadau y seccion de fibras P-My-Mz. En el ensayo HEB se impone
+P/Py = 0.40 y una relacion de desplazamientos transversales de 0.5.
+La fuerza axial del portico depende de las cargas, no se fija en 0.40.
+El trabajo lateral por excursion no implica un ciclo cerrado de energia.
+
+Los coeficientes IMK de IPE300 y ciclicos Steel02 de HEB240 son transferidos.
+
+El giro limite de 0.08 rad mantiene el corte abrupto. No implica colapso global.
+GRAFICAR_IDA.bat genera una instantanea en Graficas_IDA con PNG, PDF y CSV. El piloto se excluye.
