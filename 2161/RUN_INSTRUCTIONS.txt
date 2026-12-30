@@ -1,6 +1,6 @@
-2161 H1 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
+2161 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
 
-Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The launcher starts the production batch.
+Keep the model files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The launcher starts the production batch.
 
 Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Retain huella.txt for compatibility checks.
 

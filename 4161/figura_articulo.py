@@ -1,4 +1,4 @@
-"""Figura en formato del articulo. No combina carpetas H1 con las de base."""
+"""Figura en formato del articulo. Uses results from this model folder."""
 from pathlib import Path
 import csv, math, os,sys,json
 import numpy as np

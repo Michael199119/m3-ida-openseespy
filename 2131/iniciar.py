@@ -1,12 +1,13 @@
 import argparse,os,sys,math,csv,io,zipfile,json,hashlib,subprocess,time,threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from avance import output_directory
 os.chdir(Path(__file__).resolve().parent)
 for key in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS']:os.environ[key]='1'
 if not __debug__:sys.exit('Usar Python sin -O')
 ap=argparse.ArgumentParser()
 ap.add_argument('--procesos',type=int,default=max(1,min(10,(os.cpu_count() or 2)-2)))
-ap.add_argument('--salida',default='refinados')
+ap.add_argument('--salida',default=output_directory())
 ap.add_argument('--estado',action='store_true')
 args=ap.parse_args()
 root=Path(args.salida).resolve();root.mkdir(exist_ok=True,parents=True)
