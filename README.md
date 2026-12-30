@@ -14,7 +14,7 @@ This repository contains the available OpenSeesPy scripts, model inputs, and con
 
 ## Model inputs and scripts
 
-Each archetype has one top-level folder.
+Each archetype has one top-level folder with the same 16 filenames. Shared helpers and additional model checks are in [support/](support/). Keep that folder next to the archetype folders when running the scripts.
 
 | Archetype | Model files |
 | --- | --- |
@@ -34,7 +34,7 @@ The HEB section-interaction calculation is in [postprocessing/heb.py](postproces
 
 ## Running the Python scripts
 
-The same `RUN_INSTRUCTIONS.txt` is provided in all six archetype folders. Open a terminal in the folder of the model you want to run. Create a local Python 3.12 environment and install the dependencies from that folder. On Windows PowerShell:
+The same `RUN_INSTRUCTIONS.txt` is provided in all six archetype folders. Use a fresh copy for a new run. Older output directories retain their original input fingerprint and can be inspected using the corresponding archived version. Open a terminal in the folder of the model you want to run. Create a local Python 3.12 environment and install the dependencies from that folder. On Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv

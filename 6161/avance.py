@@ -1,13 +1,14 @@
-from procesos import activos
 from pathlib import Path
 import time,shutil,sys,csv
 base=Path(__file__).resolve().parent
+sys.path.insert(0, str(base.parent / 'support'))
+from procesos import activos
 jobs=[(r['RSN'],r['caso']) for r in csv.DictReader((base/'plan.csv').open()) if r['caso'] in ('XY0','XY90')]
 assert len(set(jobs))==len(jobs)==44
 t=time.monotonic()
 start=None
 while True:
-    en_curso=activos()
+    en_curso=activos(base)
     print('Simulaciones activas en esta carpeta:',len(en_curso),'/ 16')
     if en_curso:print(' | '.join(f'{tipo} {k} {c} {float(im):g}g' for tipo,k,c,im in en_curso))
     n=done=0
