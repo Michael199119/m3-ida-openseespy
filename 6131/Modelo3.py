@@ -121,7 +121,7 @@ if __name__=='__main__':
         P.append(100*(M*v).sum(0)**2/((M*v*v).sum()*M.sum(0)))
     assert np.allclose(np.sum(P,0),100)
     x,y,_=np.argmax(P,axis=0)
-    ref=json.loads(Path(__file__).with_name('6131_modal.json').read_text())['Tx_s']
+    ref=json.loads(Path(__file__).with_name('modal_reference.json').read_text())['Tx_s']
     resultado=dict(masa_t=mass,reaccion_kN=R,Tx=T[x],Tx_original=ref,error_X_pct=100*(T[x]/ref-1),Ty_libre=T[y],participacion_X_pct=P[x][0])
     print(resultado)
     Path('modal3.json').write_text(json.dumps(resultado,indent=2))

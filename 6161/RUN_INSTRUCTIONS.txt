@@ -8,6 +8,7 @@ OpenSeesPy incremental dynamic analysis
    python -B iniciar.py       Start the analysis workflow.
    python -B avance.py        Check run or threshold-crossing status.
 
+Keep the support folder next to the archetype folders.
 Keep the model inputs and run outputs together. To resume a run, wait
 for existing workers to finish and use the same inputs. The repository
 README explains how to access the consolidated results and source data.

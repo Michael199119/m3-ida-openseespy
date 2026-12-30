@@ -1,7 +1,7 @@
 from pathlib import Path
 import psutil
-def activos():
-    base=Path(__file__).resolve().parent
+def activos(model_directory):
+    base=Path(model_directory).resolve()
     jobs=set()
     for p in psutil.process_iter(['name']):
         try:
