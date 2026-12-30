@@ -1,6 +1,0 @@
-﻿Cruces de referencia mas recuperaciones aceptadas: 792/792
-Cruces reproducidos con ambos extremos locales: 790
-Eventos verificados en archivos locales: 790
-NumPy para historias y bootstrap: True
-Archivos de datos detectados: 182544
-Ver Cobertura.csv antes de interpretar resultados. Las tablas incluyen la referencia V9 incluso cuando falten archivos locales.

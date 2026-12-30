@@ -1,5 +1,5 @@
 Beam parameters only. Nominal A36 steel. Provisional ultimate rotation of 0.08 rad.
-tipo,Lp_m,tp_plastica,Upc,Uu,Mc_My,Mr_My,LS,LC,LK,b,R0,cR1,cR2
+section,Lp_m,plastic_rotation_at_capping,Upc,Uu,Mc_My,Mr_My,LS,LC,LK,b,R0,cR1,cR2
 BASE
 IPN200_3m,0.075,0.01868,0.2186065,0.08,1.2716449655487787,0.3,0.7573757,0.7996561,0.6842244,,,,
 H1

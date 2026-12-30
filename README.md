@@ -10,6 +10,7 @@ This repository contains the available OpenSeesPy scripts, model inputs, and con
 | `data/Tablas_2_3_4.csv` | 36 lognormal fragility fits with dispersion, confidence intervals, exceedance probabilities, and normalized intensities. |
 | `data/Puntos_IDA.csv` | 16,196 archived IDA run entries with intensity, scale factor, and run status. |
 | `data/Cobertura.csv` | Coverage of the archived records. |
+| `data/RUN_SUMMARY.txt` | Summary of crossing verification and source inventory. |
 
 ## Model inputs and scripts
 
@@ -17,7 +18,7 @@ Each archetype has one top-level folder.
 
 | Archetype | Model files |
 | --- | --- |
-| [2131](2131/) | OpenSeesPy model inputs and the `refinar.py` and `recuperar.py` entry points. See [launch notes](2131/LEER_PRIMERO.txt). |
+| [2131](2131/) | OpenSeesPy model inputs and the `refinar.py` and `recuperar.py` entry points. See [launch notes](2131/RUN_INSTRUCTIONS.txt). |
 | [2161](2161/) | OpenSeesPy scripts and model inputs. |
 | [4131](4131/) | Inputs for the reported model under `Revisado_inputs/` and the H1 variant under `H1/`. |
 | [4161](4161/) | OpenSeesPy scripts and model inputs. |
@@ -33,7 +34,7 @@ The HEB section-interaction calculation is in [postprocessing/heb.py](postproces
 
 ## Running the Python scripts
 
-Open a terminal in the folder of the model you want to run. Create a local Python 3.12 environment and install the dependencies from that folder. On Windows PowerShell:
+See `RUN_INSTRUCTIONS.txt` inside each executable model folder for model-specific settings. Open a terminal in the folder of the model you want to run. Create a local Python 3.12 environment and install the dependencies from that folder. On Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
