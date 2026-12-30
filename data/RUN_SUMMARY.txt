@@ -1,0 +1,7 @@
+Reference crossings and accepted recoveries: 792/792
+Crossings reproduced with both local bracket endpoints: 790
+Events verified in local files: 790
+NumPy available for response-history processing and bootstrapping: yes
+Data files detected in the source inventory: 182544
+
+Review Cobertura.csv before interpreting coverage. The tables retain V9 reference values for entries whose local files were unavailable.

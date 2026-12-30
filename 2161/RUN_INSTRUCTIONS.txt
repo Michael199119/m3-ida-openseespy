@@ -1,0 +1,7 @@
+2161 H1 | Windows x64 | Python 3.12 x64 | Up to 16 concurrent processes
+
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
+
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
+
+The monitor refreshes every 30 seconds and excludes the pilot. Complete histories are retained selectively. The 0.08 rad beam-rotation cutoff is abrupt. Numerical failure or a local cutoff alone is insufficient evidence of global collapse. Plot exports in Graficas_IDA include PNG, PDF, and CSV files and exclude the pilot.

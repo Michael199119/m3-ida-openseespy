@@ -1,0 +1,19 @@
+6131 H1 | Windows x64 | Python 3.12 x64 | Up to 12 concurrent processes
+
+Keep the H1 files and outputs in their own directory. Set up Python as described in the repository README and run python -B iniciar.py from this directory. The pilot checks RSN 126 at 0.10 g in XY0 and XY90 before the batch starts. If it fails, retain the pilot files and error message for diagnosis.
+
+Run python -B avance.py to monitor the batch and python -B graficar_ida.py to generate plots. To resume an interrupted batch, wait for the previous workers to finish and run iniciar.py again with the same inputs. Keep the pilot and production results separate and retain huella.txt for compatibility checks.
+
+Model and analysis settings
+- 6 stories, each 3 m high, with 3 m bay spans. Masses come from the 6131 sheet in node_mass.xlsx. Nodal gravity equals mass times 9.80665 m/s^2.
+- Nominal A36 steel uses Fy = 248.21128 MPa without Ry amplification. IPN220 beams use IMKBilin H1 parameters from Metodo6/seleccion.csv and integration length L/40. HEB320 columns use Steel02 fibers. The HingeRadau integration length is 0.5 times the column depth. See parametros.csv.
+- The H1 ultimate rotation of 0.08 rad is a modeling assumption. The low-intensity pilot checks implementation. The 22 record pairs are applied in XY0 and XY90 using 5% modal damping. RotD50(Tx, 5%) is calculated over 180 angles. The sweep covers 0.1 to 5 g with 1% refinements for DS1, DS2, and DS3. Standalone X and Y entries in plan.csv are auxiliary.
+
+Outputs and limits
+- Intensity summaries are saved for each point. Detailed histories are retained for the first computed point reaching each drift threshold and the last successful point on each curve.
+- Review estado.txt, cruces.csv, and control_limites.csv. Distinguish the beam local limit, 10% drift cutoff, 5 g ceiling, and convergence failures. Back up results before removing any run outputs.
+
+Six-story model checks
+- Master nodes 1001–1006 avoid ID conflicts with fifth-floor nodes. The analysis uses 18 modes. The 96 floor nodes use the masses from the 6131 sheet.
+- Resultant story drift is evaluated simultaneously at the four corners. Column 14 of historia.csv gives the maximum over all six stories.
+- Comprobaciones/ contains numerical section tests. The monotonic IPN220 moment drops from 77.54 kN·m at 0.0799 rad to zero at 0.08 rad before reaching residual strength. This is an abrupt cutoff. The reported section rotation is integration length times local curvature and differs from global story drift. Review the interrupted cases before interpreting fragility estimates.

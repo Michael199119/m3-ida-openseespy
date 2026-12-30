@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+Registros.zip
+.env
+.env.*
+/2131/con_historia.py
